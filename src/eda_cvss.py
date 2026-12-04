@@ -29,6 +29,7 @@ QUALITY_FIELDS = (
     "patch_flag_mismatch",
 )
 SEVERITIES = ("NONE", "LOW", "MEDIUM", "HIGH", "CRITICAL")
+HOLDOUT_YEAR = "2024"
 
 
 def read_split(path):
@@ -50,6 +51,8 @@ def audit(paths):
     texts_by_split = defaultdict(Counter)
     vectors_by_text = defaultdict(set)
     text_occurrences = Counter()
+    earlier_texts = set()
+    holdout_rows = []
     for split, path in paths.items():
         records, digest = read_split(path)
         issues = Counter(dict.fromkeys(QUALITY_FIELDS, 0))
@@ -83,6 +86,10 @@ def audit(paths):
 
             recorded_severity = row.get("base_severity") or "MISSING"
             severity[recorded_severity] += 1
+            if year == HOLDOUT_YEAR:
+                holdout_rows.append((text, recorded_severity))
+            elif year and year < HOLDOUT_YEAR and text:
+                earlier_texts.add(text)
             diff = bool((row.get("patch_diff") or "").strip())
             issues["with_diff"] += diff
             issues["patch_flag_mismatch"] += bool(row.get("has_patch")) != diff
@@ -153,12 +160,20 @@ def audit(paths):
             "right_rows_with_shared_text": sum(texts_by_split[right][text] for text in shared),
         }
     conflicts = [text for text, vectors in vectors_by_text.items() if len(vectors) > 1]
+    holdout_severity = {"new_groups": Counter(), "repeat_groups": Counter()}
+    for text, severity in holdout_rows:
+        group = "repeat_groups" if text in earlier_texts else "new_groups"
+        holdout_severity[group][severity] += 1
     return {
         "rows": sum(split["rows"] for split in splits.values()),
         "splits": splits,
         "by_year": dict(sorted(by_year.items())),
         "labels_by_year": dict(sorted(labels_by_year.items())),
         "overlap": overlap,
+        "historical_text_holdout": {
+            "year": HOLDOUT_YEAR,
+            "severity_counts": holdout_severity,
+        },
         "duplicate_text_groups": sum(count > 1 for count in text_occurrences.values()),
         "duplicate_text_groups_with_conflicting_vectors": len(conflicts),
         "rows_in_conflicting_text_groups": sum(text_occurrences[text] for text in conflicts),

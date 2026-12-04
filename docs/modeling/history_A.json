@@ -1,0 +1,26 @@
+[
+  {
+    "epoch": 1,
+    "train_loss": 0.686229,
+    "val_loss": 0.647903,
+    "val_acc": 0.869053
+  },
+  {
+    "epoch": 2,
+    "train_loss": 0.546069,
+    "val_loss": 0.616625,
+    "val_acc": 0.862319
+  },
+  {
+    "epoch": 3,
+    "train_loss": 0.465067,
+    "val_loss": 0.722428,
+    "val_acc": 0.878178
+  },
+  {
+    "epoch": 4,
+    "train_loss": 0.394146,
+    "val_loss": 0.783025,
+    "val_acc": 0.880571
+  }
+]
