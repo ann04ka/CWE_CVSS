@@ -208,10 +208,14 @@ def evaluate(
     pred_sev = [score_to_severity(s) for s in pred_scores]
     results["severity_accuracy"] = float(np.mean([t == p for t, p in zip(true_sev, pred_sev)]))
 
-    # ── Critical False Negative Rate (score ≥ 7.0 predicted as < 7.0) ───────
-    crit_mask = true_scores >= 7.0
+    # CVSS v3.1 Critical starts at 9.0. Keep the historical 7.0 metric explicit.
+    high_mask = true_scores >= 7.0
+    results["high_or_critical_fnr"] = (
+        float(np.mean(pred_scores[high_mask] < 7.0)) if high_mask.any() else None
+    )
+    crit_mask = true_scores >= 9.0
     if crit_mask.sum() > 0:
-        fn = ((true_scores >= 7.0) & (pred_scores < 7.0)).sum()
+        fn = ((true_scores >= 9.0) & (pred_scores < 9.0)).sum()
         results["critical_fnr"] = float(fn / crit_mask.sum())
     else:
         results["critical_fnr"] = 0.0
