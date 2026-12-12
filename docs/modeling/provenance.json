@@ -1,0 +1,41 @@
+{
+  "nvd_split_sha256": {
+    "train": "e829a5f3fafaf73fabd46e53091bda3da84d096262e159a105bb11b69bad42be",
+    "val": "d02d4579eeda144c0c5096b9f6598ed1390d534fe80d50fa378daefc7978420d",
+    "test": "ab36d549ebc9c5cce1d733c0421ad9c31328593836500f23e4776e752b758177"
+  },
+  "redhat_cohort": {
+    "raw": 7874,
+    "full_details": 7874,
+    "download_failures": 0,
+    "valid_cvss": 6528,
+    "verified": 2807,
+    "text_provenance_verified": 2807,
+    "cvss_status_counts": {
+      "verified": 2807,
+      "draft": 3721,
+      "missing_status": 1346
+    },
+    "unseen_cve": 2807,
+    "exact_text_clean": 2807,
+    "clean": 2807,
+    "pages_including_empty": 9,
+    "query": {
+      "after": "2025-01-01",
+      "before": "2026-01-01",
+      "per_page": 1000,
+      "isCompressed": "false"
+    },
+    "cohort": "All Red Hat publication dates in the fixed 2025 query window; no quality-driven sampling.",
+    "paired_with_nvd": 2457,
+    "same_label_subset": 1182,
+    "final_n": 2457,
+    "reporting_label": "primary_N_ge_500"
+  },
+  "redhat_source": "https://access.redhat.com/hydra/rest/securitydata/cve.json",
+  "frozen_inference_timestamp": "2026-09-24T13:24:35.506638+00:00",
+  "source_files_sha256": {
+    "predictions_zero_shot.csv.gz": "8cf79d1459d637971a685f6436049e0e66919d46fef12d8192e11426cf00fbe2",
+    "predictions.csv": "fdb6bb24a3b9a5e32d65206f12d5e0476c1919751b3fc04853665f57bee7c805"
+  }
+}

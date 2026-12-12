@@ -249,6 +249,14 @@ def main():
     data_dir = Path(args.data_dir)
     model_dir = Path(args.model_dir)
     active_metrics = args.metrics or METRICS
+    if args.load_models:
+        missing = [
+            model_dir / f"metric_{m}.pt"
+            for m in active_metrics
+            if not (model_dir / f"metric_{m}.pt").is_file()
+        ]
+        if missing:
+            raise FileNotFoundError(f"Requested frozen checkpoints are missing: {missing}")
 
     print(f"Device: {device}")
     print(f"Model:  {args.model_name}")

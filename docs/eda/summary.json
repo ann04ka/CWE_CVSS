@@ -699,6 +699,24 @@
       "right_rows_with_shared_text": 410
     }
   },
+  "historical_text_holdout": {
+    "year": "2024",
+    "severity_counts": {
+      "new_groups": {
+        "HIGH": 13488,
+        "MEDIUM": 19324,
+        "CRITICAL": 4849,
+        "LOW": 765,
+        "NONE": 1
+      },
+      "repeat_groups": {
+        "HIGH": 475,
+        "MEDIUM": 180,
+        "CRITICAL": 19,
+        "LOW": 5
+      }
+    }
+  },
   "duplicate_text_groups": 2362,
   "duplicate_text_groups_with_conflicting_vectors": 770,
   "rows_in_conflicting_text_groups": 4014
