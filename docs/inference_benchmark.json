@@ -1,0 +1,200 @@
+{
+  "host": {
+    "os": "Windows 10 21H2 (19044)",
+    "cpu": "11th Gen Intel Core i7-11700B",
+    "physical_cores": 8,
+    "logical_cores": 16,
+    "ram_gib": 15.6
+  },
+  "runtime": {
+    "torch": "2.7.1+cu118",
+    "transformers": "5.3.0",
+    "scikit-learn": "1.8.0",
+    "fastapi": "0.168.0",
+    "uvicorn": "0.56.0",
+    "b2_device": "cpu",
+    "b2_torch_threads": 4
+  },
+  "http_load": {
+    "B1": {
+      "platform": "Windows-10-10.0.19044-SP0",
+      "python": "3.11.9",
+      "service": {
+        "status": "ready",
+        "model": "B1",
+        "model_version": "B1-21b3b473435fca3e",
+        "load_seconds": 0.732
+      },
+      "warmup": 12,
+      "description_lengths": [
+        86,
+        204,
+        274,
+        984
+      ],
+      "scenarios": [
+        {
+          "clients": 1,
+          "requests": 120,
+          "statuses": {
+            "200": 120
+          },
+          "seconds": 0.428,
+          "ok_rps": 280.5,
+          "p50_ms": 3.34,
+          "p95_ms": 4.11
+        },
+        {
+          "clients": 2,
+          "requests": 120,
+          "statuses": {
+            "200": 120
+          },
+          "seconds": 0.417,
+          "ok_rps": 288.06,
+          "p50_ms": 6.73,
+          "p95_ms": 9.35
+        },
+        {
+          "clients": 4,
+          "requests": 120,
+          "statuses": {
+            "200": 120
+          },
+          "seconds": 0.43,
+          "ok_rps": 279.24,
+          "p50_ms": 14.11,
+          "p95_ms": 17.79
+        }
+      ]
+    },
+    "B2": {
+      "platform": "Windows-10-10.0.19044-SP0",
+      "python": "3.11.9",
+      "service": {
+        "status": "ready",
+        "model": "B2",
+        "model_version": "B2-5e1eb3837081e7ed",
+        "load_seconds": 10.64
+      },
+      "warmup": 12,
+      "description_lengths": [
+        86,
+        204,
+        274,
+        984
+      ],
+      "scenarios": [
+        {
+          "clients": 1,
+          "requests": 120,
+          "statuses": {
+            "200": 120
+          },
+          "seconds": 42.946,
+          "ok_rps": 2.79,
+          "p50_ms": 354.35,
+          "p95_ms": 404.33
+        },
+        {
+          "clients": 2,
+          "requests": 120,
+          "statuses": {
+            "200": 120
+          },
+          "seconds": 46.563,
+          "ok_rps": 2.58,
+          "p50_ms": 766.42,
+          "p95_ms": 879.47
+        },
+        {
+          "clients": 4,
+          "requests": 120,
+          "statuses": {
+            "200": 120
+          },
+          "seconds": 47.207,
+          "ok_rps": 2.54,
+          "p50_ms": 1542.77,
+          "p95_ms": 1759.24
+        },
+        {
+          "clients": 8,
+          "requests": 120,
+          "statuses": {
+            "200": 60,
+            "429": 60
+          },
+          "seconds": 22.329,
+          "ok_rps": 2.69,
+          "p50_ms": 1477.74,
+          "p95_ms": 1565.75
+        }
+      ]
+    }
+  },
+  "rss_sample": {
+    "B1": {
+      "platform": "Windows-10-10.0.19044-SP0",
+      "python": "3.11.9",
+      "service": {
+        "status": "ready",
+        "model": "B1",
+        "model_version": "B1-21b3b473435fca3e",
+        "load_seconds": 0.633
+      },
+      "warmup": 12,
+      "description_lengths": [
+        86,
+        204,
+        274,
+        984
+      ],
+      "max_sampled_rss_mib": 135.0,
+      "scenarios": [
+        {
+          "clients": 4,
+          "requests": 48,
+          "statuses": {
+            "200": 48
+          },
+          "seconds": 0.157,
+          "ok_rps": 306.36,
+          "p50_ms": 12.61,
+          "p95_ms": 16.92
+        }
+      ]
+    },
+    "B2": {
+      "platform": "Windows-10-10.0.19044-SP0",
+      "python": "3.11.9",
+      "service": {
+        "status": "ready",
+        "model": "B2",
+        "model_version": "B2-5e1eb3837081e7ed",
+        "load_seconds": 9.654
+      },
+      "warmup": 12,
+      "description_lengths": [
+        86,
+        204,
+        274,
+        984
+      ],
+      "max_sampled_rss_mib": 3056.2,
+      "scenarios": [
+        {
+          "clients": 4,
+          "requests": 48,
+          "statuses": {
+            "200": 48
+          },
+          "seconds": 17.144,
+          "ok_rps": 2.8,
+          "p50_ms": 1417.5,
+          "p95_ms": 1531.28
+        }
+      ]
+    }
+  }
+}

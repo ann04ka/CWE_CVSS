@@ -76,9 +76,21 @@ def main():
     manifest = json.loads(
         (project / "results/external_domains/shared/run_manifest.json").read_text(encoding="utf-8")
     )
+    redhat_cohort = dict(manifest["audits"]["redhat"])
+    redhat_cohort["evaluation"] = {
+        "dataset": "RedHat_2025",
+        "source_subset": "REDHAT_EXTERNAL_ALL_CLEAN",
+        "n": redhat_cohort["clean"],
+    }
+    redhat_cohort["paired_analysis"] = {
+        "n": redhat_cohort.pop("paired_with_nvd"),
+        "same_label_n": redhat_cohort.pop("same_label_subset"),
+        "reporting_label": redhat_cohort.pop("reporting_label"),
+    }
+    redhat_cohort.pop("final_n", None)
     public = dict(
         nvd_split_sha256=manifest["nvd_split_sha256"],
-        redhat_cohort=manifest["audits"]["redhat"],
+        redhat_cohort=redhat_cohort,
         redhat_source=manifest["source_urls"]["redhat"],
         frozen_inference_timestamp=manifest["timestamp"],
         source_files_sha256={

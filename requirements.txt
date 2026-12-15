@@ -15,3 +15,8 @@ transformers>=4.35.0
 
 # Optional: mixed-precision training acceleration
 # accelerate>=0.24.0
+
+# Inference service
+fastapi>=0.115,<1
+pydantic>=2,<3
+uvicorn>=0.30,<1
