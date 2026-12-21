@@ -75,10 +75,16 @@ class BertSingleMetricModel(nn.Module):
         metric: str,
         model_name: str = "distilbert-base-uncased",
         dropout: float = 0.3,
+        *,
+        config=None,
     ):
         super().__init__()
         self.metric = metric
-        self.encoder = AutoModel.from_pretrained(model_name)
+        self.encoder = (
+            AutoModel.from_pretrained(model_name)
+            if config is None
+            else AutoModel.from_config(config)
+        )
         hidden_size = self.encoder.config.hidden_size
         self.dropout = nn.Dropout(dropout)
         self.classifier = nn.Linear(hidden_size, NUM_CLASSES[metric])
